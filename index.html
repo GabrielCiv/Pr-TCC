@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agro Control</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐂</text></svg>">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f4d3a"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f2f5ef;--card:#fff;--ink:#16241c;--mute:#5d6b62;--g:#1f4d3a;--gt:#fff;--g2:#e1eddf;--am:#d9992b;--red:#b3402f;--line:#d5ddd2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a14;--card:#18251d;--ink:#eaf1ea;--mute:#9db0a3;--g:#7cc79e;--gt:#10201a;--g2:#21382b;--am:#e8b04a;--red:#ef8a78;--line:#2a3d31}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;min-height:100vh}
+h1{font-size:30px;margin:0 0 4px;font-weight:800}h2{font-size:20px;margin:0 0 10px}
+nav{width:200px;padding:22px 12px;position:sticky;top:0;height:100vh;border-right:1px solid var(--line);flex:none}
+.logo{font-size:22px;font-weight:800;color:var(--g);padding:0 10px 16px}
+nav button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:var(--ink);padding:14px 12px;border-radius:12px;font:600 17px inherit;font-family:inherit;cursor:pointer;margin-bottom:4px}
+nav button.on{background:var(--g);color:var(--gt)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+main{flex:1;padding:26px;min-width:0;max-width:900px}
+.sub{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-bottom:16px}
+.tile .k{color:var(--mute);font-size:15px}.tile .n{font-size:32px;font-weight:800;line-height:1.15}
+.good{color:var(--g)}.bad{color:var(--red)}
+.acts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:16px}
+.btn{background:var(--g);color:var(--gt);border:0;border-radius:12px;padding:15px 18px;font:700 18px inherit;font-family:inherit;cursor:pointer;width:100%}
+.btn.o{background:var(--card);color:var(--g);border:2px solid var(--g)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.bar .btn{width:auto;flex:1;min-width:150px}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item b{font-size:19px}.item small{display:block;color:var(--mute);font-size:15px}
+.r{text-align:right;flex:none}.r b{display:block}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:14px;background:var(--g2);color:var(--g);font-weight:600}
+.tag.a{background:#f6e6c4;color:#7a5410}.tag.v{background:#f4d8d2;color:#8a2c1e}
+.fld{margin-bottom:16px}.lb{display:block;font-weight:700;margin-bottom:6px}
+select,input[type=text],input[type=number],input[type=date]{width:100%;font:inherit;padding:13px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg label{flex:1;min-width:90px}
+.seg input{position:absolute;opacity:0}.seg span{display:block;text-align:center;padding:13px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.seg input:checked+span{background:var(--g);border-color:var(--g);color:var(--gt)}
+.seg input:focus-visible+span{outline:3px solid var(--am);outline-offset:2px}
+.al{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.al:last-child{border:0}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:8px;flex:none;background:var(--am)}.dot.v{background:var(--red)}
+.x{background:none;border:0;color:var(--mute);font:600 14px inherit;font-family:inherit;cursor:pointer;padding:6px 0;margin-top:2px}
+.err{color:var(--red);font-weight:700;margin:0 0 10px}.empty{color:var(--mute)}
+@media(max-width:760px){body{display:block;padding-bottom:84px}
+nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;display:flex;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);border-right:0;background:var(--card);z-index:5}
+.logo{display:none}nav button{flex-direction:column;gap:2px;padding:8px 2px;font-size:12px;margin:0;text-align:center}
+main{padding:20px 16px}}
+body{background:radial-gradient(circle at 0 0,var(--g2),var(--bg) 55%) fixed}
+.card{box-shadow:0 1px 2px rgba(20,50,35,.05),0 10px 26px -14px rgba(20,50,35,.22);border-color:transparent}
+nav{background:var(--card);border-right-color:transparent;box-shadow:2px 0 24px -14px rgba(20,50,35,.3)}
+.hero{background:linear-gradient(135deg,#1f4d3a,#2f7a56);color:#fff;border-radius:22px;padding:24px;margin-bottom:16px}
+.hero h1{font-size:34px;color:#fff;margin:0}.hero p{margin:4px 0 0;opacity:.9}
+.tile{border-left:5px solid var(--g)}
+.login{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#173d2d,#2f7a56 60%,#d9992b 150%)}
+.lbox{background:var(--card);border-radius:26px;padding:30px;width:100%;max-width:400px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.lbox .em{font-size:46px;line-height:1}.lbox h1{font-size:34px;color:var(--g);margin:6px 0 4px}
+.or{text-align:center;color:var(--mute);margin:14px 0}
+.lbox input[type=text],.lbox input[type=password]{width:100%;font:inherit;padding:13px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.login{overflow-y:auto}.lbox{margin:auto}
+.tmodal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:none;place-items:center;padding:16px}.tmodal.on{display:grid}
+.tbox{background:var(--card);border-radius:22px;padding:26px;max-width:580px;width:100%;max-height:88vh;overflow-y:auto}.tbox h1{font-size:28px;margin:0}.tbox h2{margin:18px 0 6px}.tbox p,.tbox li{color:var(--ink);font-size:16px}.tbox ul{padding-left:20px;margin:0}
+
+:root{--ga:#1f4d3a;--gb:#2f7a56}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ga:#7cc79e;--gb:#a8dcbd}}
+body,button,input,select{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+body::before{width:420px;height:420px;background:#7cc79e;top:-120px;right:-100px;animation:drift 14s ease-in-out infinite alternate}
+body::after{width:380px;height:380px;background:#f1c76b;bottom:-140px;left:25%;animation:drift 18s ease-in-out infinite alternate-reverse}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before,:root:not([data-theme="light"]) body::after{opacity:.16}}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.15)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sheen{to{background-position:100% 0}}
+@keyframes fy{to{transform:translateY(-24px) rotate(8deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,153,43,.55)}70%,100%{box-shadow:0 0 0 9px rgba(217,153,43,0)}}
+.fx>*{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.fx>*:nth-child(2){animation-delay:.06s}.fx>*:nth-child(3){animation-delay:.12s}.fx>*:nth-child(4){animation-delay:.18s}.fx>*:nth-child(5){animation-delay:.24s}.fx>*:nth-child(n+6){animation-delay:.3s}
+.card{border-radius:20px}
+.tile{display:flex;align-items:center;gap:14px;border-left:0;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(20,50,35,.35)}
+.ic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:var(--g2);flex:none}
+.hero{position:relative;overflow:hidden;padding:28px;background:linear-gradient(120deg,#1f4d3a,#2f7a56,#4c9a6a,#1f4d3a);background-size:300% 100%;animation:sheen 10s ease-in-out infinite alternate}
+.hero::after{content:"🌾";position:absolute;right:16px;bottom:-16px;font-size:96px;opacity:.22;transform:rotate(-12deg)}
+.hero p:first-child{font-weight:700;opacity:.95;margin:0 0 4px}
+.btn{background:linear-gradient(135deg,var(--ga),var(--gb));box-shadow:0 8px 18px -10px var(--ga);transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn:active{transform:scale(.97)}
+.btn.o{background:var(--card);box-shadow:none}
+nav button{transition:background .2s,transform .2s}nav button:hover:not(.on){transform:translateX(3px)}
+nav button.on{background:linear-gradient(135deg,var(--ga),var(--gb));box-shadow:0 10px 20px -12px var(--ga)}
+.seg span{transition:all .2s}.seg input:checked+span{box-shadow:0 8px 16px -10px var(--ga);transform:translateY(-1px)}
+input,select{transition:border-color .2s,box-shadow .2s}input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 4px var(--g2)}
+.dot{animation:pulse 1.8s infinite}.item{transition:background .2s}
+.empty{text-align:center;padding:20px 0}
+.login{background:linear-gradient(160deg,#173d2d,#2f7a56,#d9992b);background-size:200% 200%;animation:sheen 10s ease-in-out infinite alternate}
+.lbox{position:relative;z-index:1;animation:pop .6s cubic-bezier(.2,.8,.2,1) both}
+.fl{position:absolute;font-size:44px;opacity:.4;pointer-events:none;animation:fy 5s ease-in-out infinite alternate}
+.tmodal.on .tbox{animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+@media(max-width:760px){nav{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px)}nav button:hover:not(.on){transform:none}nav button.on{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.err:empty{display:none}
+.fr{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:10px}
+.lk{cursor:pointer;color:var(--g);text-decoration:underline;text-underline-offset:3px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:170px}.bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}.bc i{display:block;width:100%;max-width:36px;border-radius:9px 9px 0 0;background:linear-gradient(var(--gb),var(--ga));min-height:3px;transition:height .6s}
+.menu{display:grid;gap:12px}.mi{display:flex;align-items:center;gap:14px;text-align:left;width:100%;cursor:pointer;color:var(--ink);font:inherit;margin:0;transition:transform .2s}.mi:hover{transform:translateY(-2px)}.mi small{display:block;color:var(--mute);font-weight:400}
+.off{position:fixed;top:0;left:0;right:0;z-index:15;background:var(--am);color:#2b1d00;text-align:center;padding:8px 14px;font-weight:700;font-size:14px}.off[hidden]{display:none}
+@media print{nav,.noprint,.bar,.login,.tmodal,.off,body::before,body::after{display:none!important}body{display:block;background:#fff!important;color:#000}main{padding:0;max-width:none}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#ccc;--g:#1f4d3a}}
+</style>
+</head>
+<body>
+<div id="login" class="login"><span class="fl" style="left:8%;top:14%">🌾</span><span class="fl" style="right:10%;top:22%;animation-delay:-2s">🐄</span><span class="fl" style="left:14%;bottom:12%;animation-delay:-4s">🌱</span><span class="fl" style="right:12%;bottom:16%;animation-delay:-1s">🚜</span><div class="lbox"><div class="em">🐂</div><h1>Agro Control</h1><p class="sub">Controle sua propriedade rural em um só lugar.</p>
+<button class="btn" onclick="google()">Entrar com Google</button>
+<div class="or">ou use seu e-mail</div>
+<form onsubmit="entrarEmail(event)">
+<div class="seg" style="margin-bottom:14px"><label><input type="radio" name="modo" value="entrar" checked onchange="trocaModo(this.form)"><span>Entrar</span></label><label><input type="radio" name="modo" value="criar" onchange="trocaModo(this.form)"><span>Criar conta</span></label></div>
+<div class="fld" id="nomef" style="display:none"><span class="lb">Seu nome</span><input type="text" name="nome" autocomplete="name"></div>
+<div class="fld"><span class="lb">E-mail</span><input type="text" name="email" inputmode="email" autocomplete="email" required></div>
+<div class="fld"><span class="lb">Senha</span><input type="password" name="senha" autocomplete="current-password" required></div>
+<button class="btn">Continuar</button></form>
+<p id="lmsg" class="sub" style="margin:12px 0 0"></p>
+<div class="or">ou</div><button type="button" class="btn o" onclick="local()">Entrar sem login</button>
+<p class="sub" style="font-size:14px;margin:14px 0 0">Sem login, tudo funciona, mas os dados ficam só neste aparelho.</p><p class="sub" style="font-size:14px;margin:10px 0 0">Ao entrar ou criar conta, você aceita os <a href="#" onclick="termos();return false" style="color:var(--g);font-weight:600">termos de uso</a>.</p></div></div>
+<div id="termos" class="tmodal" onclick="if(event.target===this)fechaTermos()"><div class="tbox" role="dialog" aria-label="Termos de uso e declaração de uso de IA">
+<div class="seg" style="margin-bottom:12px"><label><input type="radio" name="tt" checked onchange="aba('t')"><span>Termos de uso</span></label><label><input type="radio" name="tt" onchange="aba('ia')"><span>Uso de IA</span></label></div>
+<div id="tab-t"><h1>Termos de uso</h1><p class="sub">Atualizado em 30/11/2026</p>
+<h2>1. Sobre o Agro Control</h2><p>O Agro Control é um sistema gratuito para o produtor rural organizar animais, alimentação, saúde do rebanho e finanças da propriedade. Ele foi criado como projeto escolar (pré-TCC) e pode mudar ou ficar indisponível a qualquer momento.</p>
+<h2>2. Sua conta</h2><p>Você pode entrar com Google, com e-mail e senha, ou sem login. Quem entra com conta é responsável por manter a senha em segurança e não deve compartilhar o acesso.</p>
+<h2>3. Seus dados</h2><ul><li>Guardamos seu nome, seu e-mail e os registros que você cadastra (animais, comida, vacinas e dinheiro).</li><li>Eles ficam salvos nos servidores do Google (Firebase). A senha é tratada pelo próprio Firebase e não aparece para nós.</li><li>Dentro do sistema, cada pessoa só vê os próprios dados.</li><li>O responsável pelo projeto pode ter acesso técnico aos dados pelo painel do Firebase, mas não os usa para outra finalidade.</li><li>Não vendemos nem repassamos seus dados a terceiros.</li><li>No modo sem login, os dados ficam só no seu aparelho e se perdem se você limpar o navegador.</li><li>Você pode apagar seus registros dentro do sistema quando quiser.</li></ul>
+<h2>4. Uso correto</h2><p>Use o sistema apenas para organizar a sua propriedade, com informações verdadeiras. Não tente acessar dados de outras pessoas nem atrapalhar o funcionamento do site.</p>
+<h2>5. Limites</h2><p>Os avisos e cálculos (como prazo de vacina e custo por animal) são só uma ajuda. Confirme sempre com um veterinário ou técnico agrícola. O sistema é oferecido como está, sem garantia, e não nos responsabilizamos por prejuízos causados por informações erradas ou por falhas do serviço. Guarde cópias dos dados importantes.</p>
+<h2>6. Mudanças</h2><p>Estes termos podem ser atualizados. Continuar usando o sistema significa que você concorda com a versão mais nova.</p>
+<p style="margin-top:14px">Veja também a <a href="#" onclick="aba('ia');return false" style="color:var(--g);font-weight:700">declaração de uso de IA</a>.</p></div>
+<div id="tab-ia" style="display:none"><h1>Declaração de uso de Inteligência Artificial</h1><p class="sub">Declaração feita em 30/11/2026</p>
+<h2>1. Ferramenta usada</h2><p>Este sistema foi desenvolvido com o auxílio de uma inteligência artificial: o <b>Claude</b> (modelo Claude Sonnet 5.5), criado pela empresa Anthropic e usado pelo site claude.ai, em novembro de 2026.</p>
+<h2>2. O que a IA fez</h2><ul><li>Escreveu o código do site (telas, cores, animações e funcionamento).</li><li>Sugeriu funções e melhorias para o sistema.</li><li>Escreveu o texto dos termos de uso e desta declaração.</li><li>Explicou, passo a passo, como configurar o Firebase (login e banco de dados) e a Netlify (hospedagem).</li></ul>
+<h2>3. O que o autor fez</h2><ul><li>Escolheu o tema, o nome e os objetivos do projeto.</li><li>Decidiu quais funções entram no sistema e pediu as mudanças.</li><li>Criou e configurou as contas e os serviços (Firebase e Netlify) e colocou o site no ar.</li><li>Testou o sistema e revisou o resultado.</li></ul>
+<h2>4. Responsabilidade</h2><p>A IA pode cometer erros. O autor é o responsável pelo trabalho final e pelo uso que faz dele. A IA não é autora do projeto.</p>
+<h2>5. Dados e privacidade</h2><p>O sistema, quando está funcionando, não envia dados dos usuários para nenhuma inteligência artificial. Os exemplos que aparecem no sistema são fictícios.</p>
+<h2>6. Outras ferramentas</h2><p>Também foram usados o Firebase (Google), para login e banco de dados, e a Netlify, para hospedar o site.</p>
+<h2>7. Por que esta declaração</h2><p>Ela existe por transparência e honestidade acadêmica: mostrar claramente onde a IA ajudou e onde está o trabalho do autor.</p>
+<p class="sub" style="margin-top:14px">Autor do projeto: Gabriel</p></div>
+<button class="btn" style="margin-top:18px" onclick="fechaTermos()">Fechar</button></div></div>
+<div id="off" class="off" hidden>📡 Sem internet. Suas alterações ficam salvas no aparelho e são enviadas quando a conexão voltar.</div>
+<nav id="nav"><div class="logo">🐂 Agro Control</div></nav>
+<main id="app"></main>
+<script>
+const TABS=[["inicio","🏠","Início"],["animais","🐂","Animais"],["comida","🌾","Comida"],["saude","💉","Saúde"],["dinheiro","💰","Dinheiro"],["mais","☰","Mais"]];
+const SUB=["leite","repro","grupos","relatorio","perfil"],GEST={Bovino:283,Suíno:114,Ovino:150,Caprino:150};
+const A=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const add=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const days=d=>Math.round((new Date(d+"T12:00:00")-new Date(A(0)+"T12:00:00"))/864e5);
+const RC={Bovino:["Nelore","Angus","Girolando","Holandês","Jersey","Brahman","Cruzado","Outra"],Suíno:["Landrace","Large White","Duroc","Pietrain","Cruzado","Outra"],Ovino:["Santa Inês","Dorper","Texel","Outra"],Caprino:["Boer","Saanen","Anglo-nubiana","Outra"]};
+const PR={Vacina:["Febre aftosa","Brucelose","Raiva","Clostridioses","Outra"],Vermífugo:["Ivermectina","Albendazol","Levamisol","Outro"],Tratamento:["Antibiótico","Anti-inflamatório","Cicatrizante","Outro"]};
+const CF={Receita:["Venda de animal","Venda de leite","Outra receita"],Despesa:["Ração e comida","Remédios","Veterinário","Mão de obra","Combustível","Manutenção","Compra de animal","Outra despesa"]};
+const ALIM=["Ração","Sal mineral","Silagem","Milho","Feno","Farelo de soja"];
+const RET=[["Não precisa",0],["Em 30 dias",30],["Em 60 dias",60],["Em 90 dias",90],["Em 6 meses",180],["Em 1 ano",365]];
+const seed=()=>({leite:[0,1,2,3,4,5,6].flatMap(i=>[{d:A(-i),id:1,l:14+i%3},{d:A(-i),id:2,l:16-i%2}]),precoLeite:2.5,repro:[{id:1,aid:1,tipo:"Inseminação",d:A(-275),parto:add(A(-275),283),st:"Prenha"}],grupos:[{id:1,nome:"Aviário 1",esp:"Frangos de corte",ini:5000,d:A(-21),baixas:[{d:A(-10),tipo:"Morreram",q:35},{d:A(-3),tipo:"Morreram",q:20}]}],lotes:["Lote 1","Lote 2"],animals:[
+{id:1,b:"001",esp:"Bovino",raca:"Nelore",sexo:"Fêmea",fin:"Leite",cat:"Adulto",lote:"Lote 1",origem:"Nasceu aqui",sit:"Ativo",peso:420,h:[{d:A(-60),p:405},{d:A(-5),p:420}]},
+{id:2,b:"002",esp:"Bovino",raca:"Girolando",sexo:"Fêmea",fin:"Leite",cat:"Adulto",lote:"Lote 1",origem:"Comprado",sit:"Ativo",peso:450,h:[{d:A(-60),p:445},{d:A(-5),p:450}]},
+{id:3,b:"003",esp:"Bovino",raca:"Angus",sexo:"Macho",fin:"Corte",cat:"Jovem",lote:"Lote 2",origem:"Nasceu aqui",sit:"Ativo",peso:340,h:[{d:A(-60),p:290},{d:A(-5),p:340}]},
+{id:4,b:"004",esp:"Bovino",raca:"Angus",sexo:"Macho",fin:"Corte",cat:"Jovem",lote:"Lote 2",origem:"Nasceu aqui",sit:"Ativo",peso:365,h:[{d:A(-5),p:365}]}],
+stock:{"Ração":{kg:160,preco:1.8},"Sal mineral":{kg:25,preco:6},"Silagem":{kg:800,preco:0.25}},
+feed:[{d:A(-1),lote:"Lote 1",al:"Ração",kg:60,custo:108},{d:A(-3),lote:"Lote 2",al:"Ração",kg:40,custo:72},{d:A(-5),lote:"Lote 1",al:"Ração",kg:60,custo:108},{d:A(-8),lote:"Lote 2",al:"Ração",kg:40,custo:72}],
+san:[{alvo:"Lote 1 (todos)",tipo:"Vacina",prod:"Febre aftosa",d:A(-175),prox:A(-5)},{alvo:"Brinco 003",tipo:"Vermífugo",prod:"Ivermectina",d:A(-80),prox:A(10)},{alvo:"Brinco 002",tipo:"Vacina",prod:"Brucelose",d:A(-60),prox:A(120)}],
+fin:[{d:A(-40),t:"Receita",c:"Venda de leite",v:2100},{d:A(-20),t:"Despesa",c:"Ração e comida",v:1700},{d:A(-8),t:"Receita",c:"Venda de leite",v:2300},{d:A(-3),t:"Despesa",c:"Remédios",v:420}]});
+const empty=()=>({nome:"",email:"",ultimoAcesso:"",leite:[],precoLeite:0,repro:[],grupos:[],lotes:["Lote 1"],animals:[],stock:{},feed:[],san:[],fin:[]});
+let S=empty(),ref=null,mode="load",busy=false,again=false,tm=null;
+const stat=()=>({load:'<p class="sub">Conectando à sua conta...</p>',conta:'<p class="sub good">✓ Conectado como '+esc(who)+'. Seus dados ficam salvos e aparecem em qualquer aparelho.</p>',local:'<p class="sub">Modo sem login: os dados ficam só neste aparelho.</p>',erro:'<p class="sub bad">Não consegui salvar agora. Tente de novo em instantes.</p>'})[mode];
+async function flush(){if(!ref)return;if(busy){again=true;return}busy=true;try{await ref.set(JSON.parse(JSON.stringify(S)));if(mode==="erro"){mode="conta";draw()}}catch(e){mode="erro";draw()}busy=false;if(again){again=false;flush()}}
+const save=()=>{if(ref){clearTimeout(tm);tm=setTimeout(flush,500)}else{try{localStorage.setItem("agrocontrol",JSON.stringify(S))}catch(e){}}};
+let who="",email="",pendNome="",anim=true,fid=null,rel="mes",ip=null,flt={q:"",lote:"Todos",sit:"Ativo"};
+const msg=t=>{document.getElementById("lmsg").textContent=t};
+const ERR={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/email-already-in-use":"Esse e-mail já tem conta. Use a aba Entrar.","auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.","auth/invalid-email":"E-mail inválido.","auth/popup-closed-by-user":"Você fechou a janela do Google.","auth/network-request-failed":"Sem internet.","auth/too-many-requests":"Muitas tentativas. Espere um pouco.","auth/unauthorized-domain":"Este endereço ainda não foi autorizado no Firebase.","permission-denied":"Sem permissão. Publique as regras do Firestore (passo 4 do LEIA-ME)."};
+const em=e=>ERR[e&&e.code]||"Não deu certo ("+((e&&(e.code||e.message))||"erro")+").";
+const ok=()=>{if(window.AUTH)return true;msg("O Firebase ainda não foi configurado. Siga o passo a passo do arquivo LEIA-ME.");return false};
+async function google(){if(!ok())return;msg("Abrindo o Google...");try{await AUTH.google()}catch(e){msg(em(e))}}
+async function entrarEmail(ev){ev.preventDefault();if(!ok())return;const f=ev.target,criar=f.modo.value==="criar";pendNome=criar?f.nome.value.trim():"";msg(criar?"Criando conta...":"Entrando...");try{await AUTH.email(f.email.value.trim(),f.senha.value,criar,f.nome.value.trim())}catch(e){msg(em(e))}}
+function trocaModo(f){const c=f.modo.value==="criar";document.getElementById("nomef").style.display=c?"block":"none";f.senha.autocomplete=c?"new-password":"current-password"}
+window.onUser=async u=>{if(!u)return;try{S=Object.assign(empty(),await AUTH.load(u.uid)||{})}catch(e){msg(em(e));return}ref={set:d=>AUTH.save(u.uid,d)};mode="conta";email=u.email||"";who=u.displayName||pendNome||email;S.nome=who;S.email=email;S.ultimoAcesso=new Date().toISOString();save();try{localStorage.removeItem("agro_modo")}catch(e){}enter()};
+function pm(t,g){const e=document.getElementById("pmsg");if(e)e.innerHTML='<p class="'+(g?"sub good":"sub bad")+'">'+esc(t)+'</p>'}
+async function salvaNome(ev){ev.preventDefault();const n=ev.target.nome.value.trim();if(!n)return;try{await AUTH.nome(n);who=n;S.nome=n;save();pm("Nome salvo.",1)}catch(e){pm(em(e))}}
+async function mudaSenha(){try{await AUTH.reset(email);pm("Enviamos um e-mail para "+email+". Abra a mensagem e clique no link. Veja também a caixa de spam.",1)}catch(e){pm(em(e))}}
+function termos(a){document.getElementById("termos").classList.add("on");aba(a||"t")}
+function aba(a){document.getElementById("tab-t").style.display=a==="t"?"block":"none";document.getElementById("tab-ia").style.display=a==="ia"?"block":"none";document.querySelectorAll("input[name=tt]")[a==="t"?0:1].checked=true}
+function fechaTermos(){document.getElementById("termos").classList.remove("on")}
+const saud=()=>{const h=new Date().getHours(),g=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite",n=mode==="conta"&&who&&who!==email?", "+esc(who.split(" ")[0]):"";return g+n+"!"};
+function apagaLote(i,b){const l=S.lotes[i],n=S.animals.filter(a=>a.lote===l).length,m=document.getElementById("lotemsg");
+if(S.lotes.length<2){m.textContent="Precisa existir pelo menos um lote.";return}
+if(n){m.textContent="O "+l+" ainda tem "+n+" animal(is). Mude esses animais para outro lote antes de apagar.";return}
+if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Toque de novo para apagar";return}
+S.lotes.splice(i,1);save();draw()}
+const aniById=id=>S.animals.find(a=>a.id==id);
+const lotesAll=()=>[...S.lotes,...(S.grupos||[]).map(g=>g.nome)];
+const back=()=>`<button class="btn o noprint" style="width:auto;margin-bottom:14px" onclick="go('mais')">← Mais</button>`;
+const rAn=()=>{const e=document.getElementById("listaAn");if(e)e.innerHTML=animalItems()};
+function ficha(id){fid=id;anim=true;draw()}
+function animalItems(){const q=flt.q.trim().toLowerCase();const L=S.animals.map((a,i)=>({a,i})).filter(({a})=>(flt.sit==="Todos"||a.sit===flt.sit)&&(flt.lote==="Todos"||a.lote===flt.lote)&&(!q||(a.b+" "+a.raca+" "+a.esp).toLowerCase().includes(q)));
+const g=a=>{const n=a.h.length>1?a.h[a.h.length-1].p-a.h[a.h.length-2].p:null;return n===null?"":` · ${n>=0?"+":""}${n} kg desde a última pesagem`};
+return L.length?L.map(({a,i})=>`<div class="item"><div><b class="lk" onclick="ficha(${a.id})">Brinco ${esc(a.b)}</b><small>${esc(a.raca)} · ${a.sexo} · ${a.cat} · ${esc(a.lote)}</small><small>${a.fin} · ${a.origem}${g(a)}</small><select aria-label="Situação" onchange="S.animals[${i}].sit=this.value;save();draw()" style="margin-top:6px;padding:7px;width:auto">${opt(["Ativo","Vendido","Morreu"],a.sit)}</select><select aria-label="Lote" onchange="S.animals[${i}].lote=this.value;save();draw()" style="margin:6px 0 0 6px;padding:7px;width:auto">${opt(S.lotes,a.lote)}</select></div><div class="r"><b>${a.peso} kg</b>${delb("animals",i)}</div></div>`).join(""):'<p class="empty">Nenhum animal encontrado.</p>'}
+function pesoChart(h){if(h.length<2)return '<p class="empty">Pese o animal mais de uma vez para ver a evolução.</p>';
+const W=320,H=130,p=18,ps=h.map(x=>x.p),mn=Math.min(...ps),r=(Math.max(...ps)-mn)||1;
+const pt=h.map((x,i)=>[p+i*(W-2*p)/(h.length-1),H-p-(x.p-mn)/r*(H-2*p)]);
+return `<svg viewBox="0 0 ${W} ${H+18}" style="width:100%;height:auto" role="img" aria-label="Gráfico de peso"><polyline fill="none" stroke="var(--g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pt.map(q=>q.join(",")).join(" ")}"/>${pt.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="var(--g)"/><text x="${q[0]}" y="${q[1]-9}" font-size="11" text-anchor="middle" fill="var(--ink)">${h[i].p}</text>`).join("")}<text x="${p}" y="${H+14}" font-size="11" fill="var(--mute)">${F(h[0].d)}</text><text x="${W-p}" y="${H+14}" font-size="11" text-anchor="end" fill="var(--mute)">${F(h[h.length-1].d)}</text></svg>`}
+function fichaPg(){const a=aniById(fid);if(!a){fid=null;return V.animais()}
+const h=[...a.h].sort((x,y)=>x.d<y.d?-1:1),ult=h.length>1?h[h.length-1].p-h[h.length-2].p:null;
+const san=S.san.filter(s=>s.alvo==="Brinco "+a.b||s.alvo===a.lote+" (todos)").sort((x,y)=>y.d<x.d?-1:1);
+const rp=S.repro.filter(r=>r.aid==a.id),lt=S.leite.filter(x=>x.id==a.id).sort((x,y)=>y.d<x.d?-1:1).slice(0,7);
+return `<button class="btn o" style="width:auto;margin-bottom:14px" onclick="fid=null;anim=true;draw()">← Voltar</button><h1>Brinco ${esc(a.b)}</h1><p class="sub">${esc(a.raca)} · ${a.sexo} · ${a.cat} · ${esc(a.lote)} · ${a.fin}</p>
+<div class="tiles"><div class="card tile"><span class="ic">⚖️</span><div><div class="k">Peso atual</div><div class="n">${a.peso} kg</div></div></div><div class="card tile"><span class="ic">📈</span><div><div class="k">Desde a última pesagem</div><div class="n ${ult>=0?"good":"bad"}">${ult===null?"–":(ult>=0?"+":"")+ult+" kg"}</div></div></div></div>
+<div class="card"><h2>Peso ao longo do tempo</h2>${pesoChart(h)}</div>
+<div class="card"><h2>Saúde</h2>${san.length?san.map(s=>`<div class="item"><div><b>${esc(s.prod)}</b><small>${s.tipo} · ${F(s.d)}${s.prox?" · próxima "+F(s.prox):""}</small></div></div>`).join(""):'<p class="empty">Nenhum registro de saúde.</p>'}</div>
+${a.sexo==="Fêmea"?`<div class="card"><h2>Reprodução</h2>${rp.length?rp.map(r=>`<div class="item"><div><b>${r.tipo} em ${F(r.d)}</b><small>Parto previsto: ${F(r.parto)} · ${r.st}</small></div></div>`).join(""):'<p class="empty">Nenhum registro.</p>'}</div>`:""}
+${a.fin==="Leite"?`<div class="card"><h2>Leite (últimos registros)</h2>${lt.length?lt.map(x=>`<div class="item"><b>${F(x.d)}</b><b>${x.l} L</b></div>`).join(""):'<p class="empty">Nenhum registro.</p>'}</div>`:""}`}
+function instala(){if(ip){ip.prompt();ip=null}}
+const instalado=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+function net(){document.getElementById("off").hidden=navigator.onLine}
+function local(){ref=null;mode="local";S=empty();try{localStorage.setItem("agro_modo","local");const l=JSON.parse(localStorage.getItem("agrocontrol"));if(l&&l.animals)S=Object.assign(empty(),l)}catch(e){}enter()}
+function enter(){document.getElementById("login").style.display="none";tab="inicio";open=null;anim=true;draw()}
+function sair(){try{localStorage.removeItem("agro_modo")}catch(e){}if(window.AUTH)AUTH.logout();ref=null;who="";email="";S=empty();mode="load";msg("");document.getElementById("login").style.display="grid"}
+function init(){let m=null;try{m=localStorage.getItem("agro_modo")}catch(e){}if(m==="local")local();else if(m==="conta")connect()}
+let tab="inicio",open=null;
+const R=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const F=d=>d.split("-").reverse().join("/");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const opt=(a,s)=>a.map(x=>`<option${x===s?" selected":""}>${x}</option>`).join("");
+const seg=(n,a,oc)=>`<div class="seg">${a.map((x,i)=>`<label><input type="radio" name="${n}" value="${x}"${i?"":" checked"}${oc?` onchange="${oc}"`:""}><span>${x}</span></label>`).join("")}</div>`;
+const fld=(l,h)=>`<div class="fld"><span class="lb">${l}</span>${h}</div>`;
+const act=a=>S.animals.filter(x=>x.sit==="Ativo");
+const mes=()=>A(0).slice(0,7);
+const nav=document.getElementById("nav");
+TABS.forEach(([k,i,n])=>{const b=document.createElement("button");b.innerHTML=`<span>${i}</span><span>${n}</span>`;b.dataset.k=k;b.onclick=()=>go(k);nav.appendChild(b)});
+function go(k,o){tab=k;open=o||null;fid=null;anim=true;draw()}
+function alerts(){const a=[];
+S.san.forEach(s=>{if(!s.prox)return;if(S.san.some(t=>t.alvo===s.alvo&&t.prod===s.prod&&t.d>s.d))return;const n=days(s.prox);if(n<=15)a.push({v:n<0,t:`${s.prod} – ${esc(s.alvo)}: ${n<0?"atrasada há "+(-n)+" dias":"vence em "+n+" dias"}`})});
+Object.keys(S.stock).forEach(k=>{const u=S.feed.filter(f=>f.al===k&&days(f.d)>=-14).reduce((x,f)=>x+f.kg,0)/14;if(u>0){const d=Math.floor(S.stock[k].kg/u);if(d<=7)a.push({v:d<=3,t:`${k} acaba em cerca de ${d} dias. Hora de comprar.`})}});
+S.repro.forEach(r=>{if(r.st==="Pariu"||r.st==="Vazia")return;const n=days(r.parto),q=aniById(r.aid);if(q&&n<=15&&n>=-15)a.push({v:n<=3,t:`Parto previsto do brinco ${esc(q.b)}: ${n<0?"passou há "+(-n)+" dias":n===0?"é hoje":"em "+n+" dias"}`})});return a}
+function del(k,i,b){if(b.dataset.s!=="1"){b.dataset.s="1";b.textContent="Toque de novo para apagar";return}S[k].splice(i,1);save();draw()}
+const delb=(k,i)=>`<button class="x" onclick="del('${k}',${i},this)">Apagar</button>`;
+function sub(e,fn){e.preventDefault();const m=fn(Object.fromEntries(new FormData(e.target)));if(m){document.getElementById("err").textContent=m;return}open=null;save();draw()}
+function racas(f){f.raca.innerHTML=opt(RC[f.esp.value])}
+function prods(f){f.prod.innerHTML=opt(PR[f.tipo.value])}
+function cats(f){f.c.innerHTML=opt(CF[f.t.value])}
+const V={
+inicio(){const al=alerts(),ativos=act().length,r=S.fin.filter(f=>f.d.slice(0,7)===mes()&&f.t==="Receita").reduce((x,f)=>x+f.v,0),d=S.fin.filter(f=>f.d.slice(0,7)===mes()&&f.t==="Despesa").reduce((x,f)=>x+f.v,0),cf=S.feed.filter(f=>f.d.slice(0,7)===mes()).reduce((x,f)=>x+f.custo,0);
+return `<div class="hero"><p>${saud()}</p><h1>Agro Control</h1><p>Sua propriedade em um só lugar</p></div>${stat()}
+<div class="card"><h2>Atenção</h2>${al.length?al.map(a=>`<div class="al"><span class="dot ${a.v?"v":""}"></span><span>${a.t}</span></div>`).join(""):'<p class="empty">Tudo em dia. Nenhum aviso.</p>'}</div>
+<div class="tiles"><div class="card tile"><span class="ic">🐂</span><div><div class="k">Animais</div><div class="n" data-c="${ativos}">${ativos}</div></div></div><div class="card tile"><span class="ic">💰</span><div><div class="k">Saldo do mês</div><div class="n ${r-d>=0?"good":"bad"}">${R(r-d)}</div></div></div>
+<div class="card tile"><span class="ic">🌿</span><div><div class="k">Lotes</div><div class="n" data-c="${S.lotes.length}">${S.lotes.length}</div></div></div><div class="card tile"><span class="ic">🌾</span><div><div class="k">Comida por animal, no mês</div><div class="n">${ativos?R(cf/ativos):"–"}</div></div></div></div>
+<div class="acts"><button class="btn" onclick="go('animais','novo')">🐂 Cadastrar animal</button><button class="btn" onclick="go('comida','dar')">🌾 Registrar comida</button><button class="btn" onclick="go('saude','novo')">💉 Registrar vacina</button><button class="btn" onclick="go('dinheiro','novo')">💰 Lançar dinheiro</button></div>${S.animals.length||mode==="load"?"":'<button class="btn o" onclick="S=Object.assign(seed(),{nome:S.nome,email:S.email,ultimoAcesso:S.ultimoAcesso});save();draw()">Ver com dados de exemplo</button>'}<button class="btn o" onclick="sair()" style="margin-top:10px">Sair</button>${instalado()?"":`<div class="card" style="margin-top:14px"><h2>📲 Instalar no celular</h2>${ip?'<button class="btn" onclick="instala()">Instalar o Agro Control</button>':'<p>Abra o menu do navegador e toque em <b>Adicionar à tela inicial</b>. No iPhone: botão Compartilhar e depois <b>Adicionar à Tela de Início</b>.</p>'}</div>`}`},
+animais(){if(fid)return fichaPg();let f="";
+if(open==="novo")f=`<form class="card" onsubmit="sub(event,x=>{if(S.animals.some(a=>a.b===x.b&&a.sit==='Ativo'))return'Já existe um animal com esse brinco.';S.animals.push({id:Date.now(),b:x.b,esp:x.esp,raca:x.raca,sexo:x.sexo,fin:x.fin,cat:x.cat,lote:x.lote,origem:x.origem,sit:'Ativo',peso:+x.peso,h:[{d:A(0),p:+x.peso}]})})">
+<h2>Novo animal</h2><p id="err" class="err"></p>${fld("Número do brinco",'<input type="text" name="b" inputmode="numeric" required>')}${fld("Animal",seg("esp",Object.keys(RC),"racas(this.form)"))}${fld("Raça",`<select name="raca">${opt(RC.Bovino)}</select>`)}${fld("Sexo",seg("sexo",["Fêmea","Macho"]))}${fld("Para que serve",`<select name="fin">${opt(["Corte","Leite","Reprodução"])}</select>`)}${fld("Fase",`<select name="cat">${opt(["Cria","Jovem","Adulto","Reprodutor ou matriz"],"Adulto")}</select>`)}${fld("Lote",`<select name="lote">${opt(S.lotes)}</select>`)}${fld("Origem",seg("origem",["Nasceu aqui","Comprado"]))}${fld("Peso (kg)",'<input type="number" name="peso" min="1" required>')}<button class="btn">Salvar animal</button></form>`;
+if(open==="pesar")f=`<form class="card" onsubmit="sub(event,x=>{const a=S.animals.find(a=>a.id==x.id);a.peso=+x.peso;a.h.push({d:x.d,p:+x.peso})})"><h2>Pesar animal</h2>${act().length?fld("Animal",`<select name="id">${act().map(a=>`<option value="${a.id}">Brinco ${esc(a.b)} – ${esc(a.raca)}</option>`).join("")}</select>`)+fld("Peso (kg)",'<input type="number" name="peso" min="1" required>')+fld("Data",`<input type="date" name="d" value="${A(0)}" required>`)+'<button class="btn">Salvar peso</button>':'<p class="empty">Cadastre um animal primeiro.</p>'}</form>`;
+if(open==="lote")f=`<form class="card" onsubmit="sub(event,x=>{const n=x.n.trim();if(lotesAll().includes(n))return'Esse lote já existe.';S.lotes.push(n)})"><h2>Novo lote</h2><p id="err" class="err"></p>${fld("Nome do lote",'<input type="text" name="n" placeholder="Ex.: Pasto da frente" required>')}<button class="btn">Criar lote</button></form>`;
+const list=S.animals.map((a,i)=>({a,i}));const g=a=>{const n=a.h.length>1?a.h[a.h.length-1].p-a.h[a.h.length-2].p:null;return n===null?"":` · ${n>=0?"+":""}${n} kg desde a última pesagem`};
+return `<h1>Animais</h1><p class="sub">Cadastre e acompanhe seu rebanho.</p><div class="bar"><button class="btn" onclick="go('animais','novo')">＋ Novo animal</button><button class="btn o" onclick="go('animais','pesar')">⚖️ Pesar</button><button class="btn o" onclick="go('animais','lote')">Novo lote</button></div>${f}
+<div class="card"><h2>Lotes</h2>${S.lotes.map((l,i)=>{const n=S.animals.filter(a=>a.lote===l).length;return `<div class="item"><div><b>${esc(l)}</b><small>${n} animal(is)</small></div><div class="r"><button class="x" onclick="apagaLote(${i},this)">Apagar</button></div></div>`}).join("")}<p id="lotemsg" class="err"></p></div>
+<div class="card noprint"><input type="text" placeholder="🔍 Procurar por brinco ou raça" value="${esc(flt.q)}" oninput="flt.q=this.value;rAn()"><div class="fr"><select aria-label="Lote" onchange="flt.lote=this.value;rAn()">${opt(["Todos",...S.lotes],flt.lote)}</select><select aria-label="Situação" onchange="flt.sit=this.value;rAn()">${opt(["Ativo","Todos","Vendido","Morreu"],flt.sit)}</select></div></div>
+<div class="card"><h2>Animais</h2><div id="listaAn">${animalItems()}</div></div>`},
+comida(){let f="";const ks=Object.keys(S.stock);
+if(open==="dar")f=`<form class="card" onsubmit="sub(event,x=>{const s=S.stock[x.al];const kg=+x.kg;S.feed.push({d:x.d,lote:x.lote,al:x.al,kg,custo:+(kg*s.preco).toFixed(2)});s.kg=Math.max(0,s.kg-kg)})"><h2>Registrar comida</h2>${ks.length?fld("Lote",`<select name="lote">${opt(lotesAll())}</select>`)+fld("Comida",`<select name="al">${opt(ks)}</select>`)+fld("Quantidade (kg)",'<input type="number" name="kg" min="1" required>')+fld("Data",`<input type="date" name="d" value="${A(0)}" required>`)+'<button class="btn">Salvar</button>':'<p class="empty">Primeiro dê entrada de comida no estoque.</p>'}</form>`;
+if(open==="comprei")f=`<form class="card" onsubmit="sub(event,x=>{const kg=+x.kg,p=+x.p;const s=S.stock[x.al]||(S.stock[x.al]={kg:0,preco:p});s.kg+=kg;s.preco=p;S.fin.push({d:A(0),t:'Despesa',c:'Ração e comida',v:+(kg*p).toFixed(2)})})"><h2>Comprei comida</h2>${fld("Comida",`<select name="al">${opt(ALIM)}</select>`)+fld("Quantidade (kg)",'<input type="number" name="kg" min="1" required>')+fld("Preço por kg (R$)",'<input type="number" name="p" step="0.01" min="0" required>')}<button class="btn">Salvar compra</button></form>`;
+return `<h1>Comida</h1><p class="sub">Controle o que os animais comem e o estoque.</p><div class="bar"><button class="btn" onclick="go('comida','dar')">🌾 Dar comida</button><button class="btn o" onclick="go('comida','comprei')">Comprei comida</button></div>${f}
+<div class="card"><h2>Estoque</h2>${ks.map(k=>`<div class="item"><b>${k}</b><b>${Math.round(S.stock[k].kg)} kg</b></div>`).join("")||'<p class="empty">Estoque vazio.</p>'}</div>
+<div class="card"><h2>Últimos registros</h2>${S.feed.length?S.feed.map((x,i)=>({x,i})).sort((a,b)=>b.x.d<a.x.d?-1:1).map(({x,i})=>`<div class="item"><div><b>${x.al}</b><small>${esc(x.lote)} · ${F(x.d)}</small>${delb("feed",i)}</div><div class="r"><b>${x.kg} kg</b><small>${R(x.custo)}</small></div></div>`).join(""):'<p class="empty">Nada registrado.</p>'}</div>`},
+saude(){let f="";
+if(open==="novo")f=`<form class="card" onsubmit="sub(event,x=>{S.san.push({alvo:x.alvo,tipo:x.tipo,prod:x.prod,d:x.d,prox:+x.ret?add(x.d,+x.ret):''})})"><h2>Registrar aplicação</h2>${fld("Quem recebeu",`<select name="alvo">${lotesAll().map(l=>`<option>${esc(l)} (todos)</option>`).join("")}${act().map(a=>`<option>Brinco ${esc(a.b)}</option>`).join("")}</select>`)}${fld("O que foi feito",seg("tipo",Object.keys(PR),"prods(this.form)"))}${fld("Produto",`<select name="prod">${opt(PR.Vacina)}</select>`)}${fld("Data",`<input type="date" name="d" value="${A(0)}" required>`)}${fld("Próxima dose",`<select name="ret">${RET.map(r=>`<option value="${r[1]}">${r[0]}</option>`).join("")}</select>`)}<button class="btn">Salvar</button></form>`;
+return `<h1>Saúde</h1><p class="sub">Vacinas, vermífugos e tratamentos.</p><div class="bar"><button class="btn" onclick="go('saude','novo')">＋ Registrar aplicação</button></div>${f}
+<div class="card">${S.san.length?S.san.map((s,i)=>({s,i})).sort((a,b)=>b.s.d<a.s.d?-1:1).map(({s,i})=>{const n=s.prox?days(s.prox):null,sup=S.san.some(t=>t.alvo===s.alvo&&t.prod===s.prod&&t.d>s.d);const st=!s.prox||sup?'<span class="tag">Feito</span>':n<0?'<span class="tag v">Atrasada</span>':n<=15?`<span class="tag a">Vence em ${n} dias</span>`:'<span class="tag">Em dia</span>';return `<div class="item"><div><b>${esc(s.prod)}</b><small>${s.tipo} · ${esc(s.alvo)}</small><small>Aplicado em ${F(s.d)}${s.prox&&!sup?" · Próxima: "+F(s.prox):""}</small>${delb("san",i)}</div><div class="r">${st}</div></div>`}).join(""):'<p class="empty">Nada registrado.</p>'}</div>`},
+dinheiro(){let f="";const r=S.fin.filter(x=>x.t==="Receita").reduce((a,x)=>a+x.v,0),d=S.fin.filter(x=>x.t==="Despesa").reduce((a,x)=>a+x.v,0);
+if(open==="novo")f=`<form class="card" onsubmit="sub(event,x=>{S.fin.push({d:x.d,t:x.t,c:x.c,v:+x.v})})"><h2>Lançar dinheiro</h2>${fld("Tipo",seg("t",["Receita","Despesa"],"cats(this.form)"))}${fld("Motivo",`<select name="c">${opt(CF.Receita)}</select>`)}${fld("Valor (R$)",'<input type="number" name="v" step="0.01" min="0" required>')}${fld("Data",`<input type="date" name="d" value="${A(0)}" required>`)}<button class="btn">Salvar</button></form>`;
+return `<h1>Dinheiro</h1><p class="sub">O que entrou e o que saiu.</p><div class="tiles"><div class="card tile"><div class="k">Entrou</div><div class="n good">${R(r)}</div></div><div class="card tile"><div class="k">Saiu</div><div class="n bad">${R(d)}</div></div></div><div class="card tile"><div class="k">Lucro total</div><div class="n ${r-d>=0?"good":"bad"}">${R(r-d)}</div></div>
+<div class="bar"><button class="btn" onclick="go('dinheiro','novo')">＋ Lançar</button></div>${f}<div class="card">${S.fin.length?S.fin.map((x,i)=>({x,i})).sort((a,b)=>b.x.d<a.x.d?-1:1).map(({x,i})=>`<div class="item"><div><b>${x.c}</b><small>${F(x.d)}</small>${delb("fin",i)}</div><div class="r"><b class="${x.t==="Receita"?"good":"bad"}">${x.t==="Receita"?"+":"−"} ${R(x.v)}</b></div></div>`).join(""):'<p class="empty">Nada lançado.</p>'}</div>`},
+mais(){return `<h1>Mais</h1><p class="sub">Outras ferramentas do Agro Control.</p><div class="menu">${[["leite","🥛","Leite","Produção diária e valor"],["repro","🤰","Reprodução","Coberturas e data do parto"],["grupos","🐔","Aves e suínos","Criação por lote"],["relatorio","📄","Relatório","Resumo para imprimir ou salvar em PDF"],["perfil","👤","Perfil","Nome, senha e sair"]].map(([k,i,t,d])=>`<button class="card mi" onclick="go('${k}')"><span class="ic">${i}</span><span><b>${t}</b><small>${d}</small></span></button>`).join("")}</div>`},
+leite(){let f="";const vacas=act().filter(a=>a.sexo==="Fêmea"),m=mes(),mm=S.leite.filter(x=>x.d.slice(0,7)===m);
+const tot=mm.reduce((a,x)=>a+x.l,0),dm=new Set(mm.map(x=>x.d)).size,hoje=S.leite.filter(x=>x.d===A(0)).reduce((a,x)=>a+x.l,0);
+if(open==="novo")f=`<form class="card" onsubmit="sub(event,x=>{S.leite.push({d:x.d,id:x.id,l:+x.l})})"><h2>Registrar leite</h2>${fld("De quem",`<select name="id"><option value="">Todas as vacas (total do dia)</option>${vacas.map(a=>`<option value="${a.id}">Brinco ${esc(a.b)}</option>`).join("")}</select>`)}${fld("Litros",'<input type="number" name="l" step="0.1" min="0" required>')}${fld("Data",`<input type="date" name="d" value="${A(0)}" required>`)}<button class="btn">Salvar</button></form>`;
+const dias=[...Array(7)].map((_,i)=>{const d=A(-6+i);return{d,l:S.leite.filter(x=>x.d===d).reduce((a,x)=>a+x.l,0)}}),mx=Math.max(1,...dias.map(x=>x.l));
+return `${back()}<h1>Leite</h1><p class="sub">Quanto a propriedade produziu.</p>
+<div class="tiles"><div class="card tile"><span class="ic">🥛</span><div><div class="k">Hoje</div><div class="n">${+hoje.toFixed(1)} L</div></div></div><div class="card tile"><span class="ic">📅</span><div><div class="k">Neste mês</div><div class="n">${+tot.toFixed(1)} L</div></div></div><div class="card tile"><span class="ic">📊</span><div><div class="k">Média por dia</div><div class="n">${dm?+(tot/dm).toFixed(1):0} L</div></div></div><div class="card tile"><span class="ic">💵</span><div><div class="k">Valor estimado no mês</div><div class="n good">${R(tot*(S.precoLeite||0))}</div></div></div></div>
+<div class="card"><h2>Últimos 7 dias</h2><div class="bars">${dias.map(x=>`<div class="bc"><span class="k">${+x.l.toFixed(0)}</span><i style="height:${Math.round(x.l/mx*100)}px"></i><span class="k">${x.d.slice(8)}/${x.d.slice(5,7)}</span></div>`).join("")}</div></div>
+<div class="card"><div class="fld" style="margin:0"><span class="lb">Preço do litro (R$)</span><input type="number" step="0.01" min="0" value="${S.precoLeite||""}" onchange="S.precoLeite=+this.value;save();draw()"></div></div>
+<div class="bar"><button class="btn" onclick="go('leite','novo')">＋ Registrar leite</button></div>${f}
+<div class="card"><h2>Registros</h2>${S.leite.length?S.leite.map((x,i)=>({x,i})).sort((a,b)=>b.x.d<a.x.d?-1:1).slice(0,30).map(({x,i})=>{const a=aniById(x.id);return `<div class="item"><div><b>${a?"Brinco "+esc(a.b):"Todas as vacas"}</b><small>${F(x.d)}</small>${delb("leite",i)}</div><div class="r"><b>${x.l} L</b></div></div>`}).join(""):'<p class="empty">Nenhum registro de leite.</p>'}</div>`},
+repro(){let f="";const fem=act().filter(a=>a.sexo==="Fêmea");
+if(open==="novo")f=`<form class="card" onsubmit="sub(event,x=>{const a=aniById(x.aid);S.repro.push({id:Date.now(),aid:a.id,tipo:x.tipo,d:x.d,parto:add(x.d,GEST[a.esp]||283),st:'Aguardando'})})"><h2>Nova cobertura</h2>${fem.length?fld("Fêmea",`<select name="aid">${fem.map(a=>`<option value="${a.id}">Brinco ${esc(a.b)} – ${esc(a.raca)}</option>`).join("")}</select>`)+fld("O que foi feito",`<select name="tipo">${opt(["Inseminação","Monta natural"])}</select>`)+fld("Data",`<input type="date" name="d" value="${A(0)}" required>`)+'<button class="btn">Salvar</button>':'<p class="empty">Cadastre uma fêmea primeiro.</p>'}</form>`;
+return `${back()}<h1>Reprodução</h1><p class="sub">Acompanhe coberturas e a data prevista do parto.</p><div class="bar"><button class="btn" onclick="go('repro','novo')">＋ Nova cobertura</button></div>${f}
+<div class="card">${S.repro.length?S.repro.map((r,i)=>({r,i})).sort((a,b)=>b.r.d<a.r.d?-1:1).map(({r,i})=>{const a=aniById(r.aid),n=days(r.parto),fim=r.st==="Pariu"||r.st==="Vazia";return `<div class="item"><div><b>${a?"Brinco "+esc(a.b):"Animal apagado"}</b><small>${r.tipo} em ${F(r.d)}</small>${fim?"":`<small>Parto previsto: ${F(r.parto)} (${n<0?"passou há "+(-n)+" dias":"em "+n+" dias"})</small>`}<select aria-label="Situação" onchange="S.repro[${i}].st=this.value;save();draw()" style="margin-top:6px;padding:7px;width:auto">${opt(["Aguardando","Prenha","Pariu","Vazia"],r.st)}</select>${delb("repro",i)}</div></div>`}).join(""):'<p class="empty">Nenhuma cobertura registrada.</p>'}</div>
+<p class="sub" style="font-size:14px">A data do parto é uma estimativa média da espécie. Confirme com o veterinário.</p>`},
+grupos(){let f="";const gs=S.grupos;
+if(open==="novo")f=`<form class="card" onsubmit="sub(event,x=>{const n=x.nome.trim();if(lotesAll().includes(n))return'Já existe um lote com esse nome.';S.grupos.push({id:Date.now(),nome:n,esp:x.esp,ini:+x.q,d:x.d,baixas:[]})})"><h2>Novo lote de criação</h2><p id="err" class="err"></p>${fld("Nome do lote",'<input type="text" name="nome" placeholder="Ex.: Aviário 1" required>')}${fld("Criação",`<select name="esp">${opt(["Frangos de corte","Poedeiras","Suínos (engorda)","Matrizes de suínos","Outra"])}</select>`)}${fld("Quantidade que entrou",'<input type="number" name="q" min="1" required>')}${fld("Data de entrada",`<input type="date" name="d" value="${A(0)}" required>`)}<button class="btn">Criar lote</button></form>`;
+if(open==="baixa")f=`<form class="card" onsubmit="sub(event,x=>{const g=S.grupos.find(g=>g.id==x.g),q=+x.q,at=g.ini-g.baixas.reduce((a,b)=>a+b.q,0);if(q>at)return'Só restam '+at+' animais nesse lote.';g.baixas.push({d:x.d,tipo:x.tipo,q})})"><h2>Registrar baixa</h2><p id="err" class="err"></p>${gs.length?fld("Lote",`<select name="g">${gs.map(g=>`<option value="${g.id}">${esc(g.nome)}</option>`).join("")}</select>`)+fld("O que aconteceu",`<select name="tipo">${opt(["Morreram","Vendidos"])}</select>`)+fld("Quantidade",'<input type="number" name="q" min="1" required>')+fld("Data",`<input type="date" name="d" value="${A(0)}" required>`)+'<button class="btn">Salvar</button>':'<p class="empty">Crie um lote primeiro.</p>'}</form>`;
+return `${back()}<h1>Aves e suínos</h1><p class="sub">Para criações em lote, sem brinco em cada animal.</p><div class="bar"><button class="btn" onclick="go('grupos','novo')">＋ Novo lote</button><button class="btn o" onclick="go('grupos','baixa')">Registrar baixa</button></div>${f}
+${gs.length?gs.map((g,i)=>{const mo=g.baixas.filter(b=>b.tipo==="Morreram").reduce((a,b)=>a+b.q,0),at=g.ini-g.baixas.reduce((a,b)=>a+b.q,0);return `<div class="card"><h2>${esc(g.nome)}</h2><p class="sub" style="margin:0 0 10px">${esc(g.esp)} · ${-days(g.d)} dias no lote</p><div class="item"><span>Entraram</span><b>${g.ini}</b></div><div class="item"><span>Agora</span><b>${at}</b></div><div class="item"><span>Morreram</span><b class="${mo/g.ini>.05?"bad":""}">${mo} (${(mo/g.ini*100).toFixed(1)}%)</b></div>${delb("grupos",i)}</div>`}).join(""):'<div class="card"><p class="empty">Nenhum lote de criação ainda.</p></div>'}`},
+relatorio(){const ini=rel==="mes"?mes()+"-01":rel==="3m"?add(A(0),-90):rel==="ano"?A(0).slice(0,4)+"-01-01":"0000-00-00";
+const fin=S.fin.filter(x=>x.d>=ini),rec=fin.filter(x=>x.t==="Receita"),des=fin.filter(x=>x.t==="Despesa"),sum=a=>a.reduce((t,x)=>t+x.v,0);
+const cat=a=>{const o={};a.forEach(x=>o[x.c]=(o[x.c]||0)+x.v);return Object.entries(o).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<div class="item"><span>${esc(k)}</span><b>${R(v)}</b></div>`).join("")||'<p class="empty">Nada neste período.</p>'};
+const por=k=>{const o={};act().forEach(a=>o[a[k]]=(o[a[k]]||0)+1);return Object.entries(o).map(([n,v])=>`<div class="item"><span>${esc(n)}</span><b>${v}</b></div>`).join("")||'<p class="empty">Nenhum animal.</p>'};
+const fd=S.feed.filter(x=>x.d>=ini),lt=S.leite.filter(x=>x.d>=ini).reduce((a,x)=>a+x.l,0),sn=S.san.filter(x=>x.d>=ini).length,lu=sum(rec)-sum(des);
+return `${back()}<h1>Relatório</h1><p class="sub">${esc(S.nome||"Minha propriedade")} · gerado em ${F(A(0))}</p>
+<div class="card noprint"><div class="fld" style="margin:0"><span class="lb">Período</span><select onchange="rel=this.value;draw()">${[["mes","Este mês"],["3m","Últimos 3 meses"],["ano","Este ano"],["tudo","Tudo"]].map(([k,l])=>`<option value="${k}"${rel===k?" selected":""}>${l}</option>`).join("")}</select></div><button class="btn" style="margin-top:12px" onclick="window.print()">🖨️ Imprimir ou salvar em PDF</button></div>
+<div class="card"><h2>Resumo financeiro</h2><div class="item"><span>Entrou</span><b class="good">${R(sum(rec))}</b></div><div class="item"><span>Saiu</span><b class="bad">${R(sum(des))}</b></div><div class="item"><span>Lucro</span><b class="${lu>=0?"good":"bad"}">${R(lu)}</b></div></div>
+<div class="card"><h2>Receitas por motivo</h2>${cat(rec)}</div><div class="card"><h2>Despesas por motivo</h2>${cat(des)}</div>
+<div class="card"><h2>Animais ativos: ${act().length}</h2><p class="k">Por espécie</p>${por("esp")}<p class="k" style="margin-top:10px">Por lote</p>${por("lote")}</div>
+<div class="card"><h2>Outros números</h2><div class="item"><span>Comida usada</span><b>${Math.round(fd.reduce((a,x)=>a+x.kg,0))} kg (${R(fd.reduce((a,x)=>a+x.custo,0))})</b></div>${lt?`<div class="item"><span>Leite produzido</span><b>${+lt.toFixed(1)} L</b></div>`:""}<div class="item"><span>Aplicações de saúde</span><b>${sn}</b></div></div>`},
+perfil(){if(mode!=="conta")return `${back()}<h1>Perfil</h1><p class="sub">Para usar o perfil, entre com uma conta.</p><div class="card"><p>Você está no modo sem login. Entre com sua conta para mudar o nome, a senha e guardar seus dados em qualquer aparelho.</p><button class="btn" onclick="sair()">Ir para a tela de entrada</button></div><div class="card"><button class="btn o" onclick="termos()">Termos de uso e declaração de IA</button></div>`;
+return `${back()}<h1>Perfil</h1><p class="sub">Seus dados de acesso.</p><div id="pmsg"></div>
+<form class="card" onsubmit="salvaNome(event)"><h2>Seu nome</h2>${fld("Nome",`<input type="text" name="nome" value="${esc(who===email?"":who)}" required>`)}<button class="btn">Salvar nome</button></form>
+<div class="card"><h2>E-mail</h2><p>${esc(email)}</p></div>
+<div class="card"><h2>Mudar a senha</h2><p>Vamos enviar uma mensagem para o seu e-mail com um link para você escolher uma senha nova.</p><button class="btn o" onclick="mudaSenha()">Enviar e-mail para mudar a senha</button><p class="empty" style="margin-top:10px">Se você entra só com o Google, não existe senha para mudar.</p></div>
+<div class="card"><button class="btn o" onclick="termos()">Termos de uso e declaração de IA</button></div>
+<div class="card"><button class="btn o" onclick="sair()">Sair da conta</button></div>`}};
+function draw(){const ap=document.getElementById("app");ap.innerHTML=V[tab]();ap.className=anim?"fx":"";if(anim&&!matchMedia("(prefers-reduced-motion:reduce)").matches)ap.querySelectorAll("[data-c]").forEach(e=>{const t=+e.dataset.c;if(t<2)return;let i=0;const h=setInterval(()=>{i=Math.min(t,i+Math.ceil(t/18));e.textContent=i;if(i>=t)clearInterval(h)},40)});anim=false;nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===(SUB.includes(tab)?"mais":tab)));window.scrollTo(0,0)}
+addEventListener("online",net);addEventListener("offline",net);net();
+if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;if(tab==="inicio"&&!fid){anim=false;draw()}});
+draw();init();
+</script>
+<script src="firebase-config.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,signInWithEmailAndPassword,createUserWithEmailAndPassword,updateProfile,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+// Os dados do Firebase ficam no arquivo firebase-config.js
+const firebaseConfig=window.FIREBASE_CONFIG||{apiKey:"COLE_AQUI"};
+if(!firebaseConfig.apiKey.startsWith("COLE")){
+const app=initializeApp(firebaseConfig),auth=getAuth(app);let db;try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=getFirestore(app)}auth.languageCode="pt-BR";
+window.AUTH={
+google:()=>signInWithPopup(auth,new GoogleAuthProvider()),
+email:async(e,s,criar,nome)=>{if(criar){const c=await createUserWithEmailAndPassword(auth,e,s);if(nome)await updateProfile(c.user,{displayName:nome})}else await signInWithEmailAndPassword(auth,e,s)},
+load:async u=>{const x=await getDoc(doc(db,"usuarios",u));return x.exists()?x.data():null},
+save:(u,d)=>setDoc(doc(db,"usuarios",u),d),
+nome:n=>updateProfile(auth.currentUser,{displayName:n}),reset:e=>sendPasswordResetEmail(auth,e),
+logout:()=>signOut(auth)};
+onAuthStateChanged(auth,u=>window.onUser(u));
+}
+</script>
+</body>
+</html>
